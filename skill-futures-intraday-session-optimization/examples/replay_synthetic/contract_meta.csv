@@ -1,0 +1,3 @@
+product,trading_date,contract,symbol,underlying_symbol,contract_multiplier,margin_rate,trading_hours,is_trading,origin
+IF,20260803,IF2609.CFE,IF2609.CFE,IF,300,0.12,"09:31-11:30,13:01-15:00",1,synthetic
+IF,20260804,IF2609.CFE,IF2609.CFE,IF,300,0.12,"09:31-11:30,13:01-15:00",1,synthetic

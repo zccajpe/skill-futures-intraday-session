@@ -1,0 +1,3 @@
+product,scope,effective_from,effective_to,open,close_today,close_yesterday,basis,evidence,source
+IF,*,20260701,20261130,0.23bp,2.3bp,0.23bp,historical,H,研究历史 H 口径（IF/IC，20260701–20261130；非现行、非账户）
+IC,*,20260701,20261130,0.23bp,2.3bp,0.23bp,historical,H,研究历史 H 口径（IF/IC，20260701–20261130；非现行、非账户）

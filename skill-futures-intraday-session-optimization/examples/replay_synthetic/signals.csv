@@ -1,0 +1,5 @@
+trading_date,contract,signal_minute,direction,stop_distance
+20260803,IF2609.CFE,09:40,-1,2.0
+20260803,IF2609.CFE,10:31,1,5.0
+20260803,IF2609.CFE,14:20,-1,6.0
+20260804,IF2609.CFE,14:47,1,4.0

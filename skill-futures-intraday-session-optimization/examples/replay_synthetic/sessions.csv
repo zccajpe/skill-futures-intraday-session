@@ -1,0 +1,5 @@
+product,trading_date,contract,session,window,start,end,natural_date,expected_minutes,got_minutes,missing_minutes,origin
+IF,20260803,IF2609.CFE,day,day1,09:31,11:30,20260803,120,120,0,synthetic
+IF,20260803,IF2609.CFE,day,day2,13:01,15:00,20260803,120,120,0,synthetic
+IF,20260804,IF2609.CFE,day,day1,09:31,11:30,20260804,120,120,0,synthetic
+IF,20260804,IF2609.CFE,day,day2,13:01,15:00,20260804,120,120,0,synthetic

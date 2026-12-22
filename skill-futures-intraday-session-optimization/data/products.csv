@@ -1,0 +1,13 @@
+product,contract_multiplier,observed_price_step_not_official_tick,step_note
+RB,10,1,观察步长（研究用，非官方 tick）
+I,100,0.5,观察步长（研究用，非官方 tick）
+M,10,1,观察步长（研究用，非官方 tick）
+P,10,1,观察步长（研究用，非官方 tick）
+TA,5,2,观察步长（研究用，非官方 tick）
+CU,5,10,观察步长（研究用，非官方 tick）
+AU,1000,0.02,观察步长（研究用，非官方 tick）
+RU,10,5,观察步长（研究用，非官方 tick）
+SC,1000,0.1,观察步长（研究用，非官方 tick）
+IC,200,0.2,观察步长（研究用，非官方 tick）
+IF,300,0.2,观察步长（研究用，非官方 tick）
+T,10000,0.005,观察步长（研究用，非官方 tick）

@@ -1,0 +1,317 @@
+{
+ "calibration_end": "20251231",
+ "products": {
+  "RB": {
+   "day": {
+    "thin_buckets": [
+     "09:46-10:00",
+     "11:01-11:15",
+     "09:31-09:45"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 9654.0,
+    "p75_prior5_range_steps": 4,
+    "p75_prior5_range": 4.0,
+    "candidate_count": 1138,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:31-22:45",
+     "22:16-22:30"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 7769.0,
+    "p75_prior5_range_steps": 4,
+    "p75_prior5_range": 4.0,
+    "candidate_count": 679,
+    "days": 59
+   }
+  },
+  "I": {
+   "day": {
+    "thin_buckets": [
+     "11:01-11:15",
+     "14:16-14:30",
+     "14:01-14:15"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 2734.0,
+    "p75_prior5_range_steps": 3,
+    "p75_prior5_range": 1.5,
+    "candidate_count": 896,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:31-22:45",
+     "22:16-22:30"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 2549.0,
+    "p75_prior5_range_steps": 3,
+    "p75_prior5_range": 1.5,
+    "candidate_count": 663,
+    "days": 59
+   }
+  },
+  "M": {
+   "day": {
+    "thin_buckets": [
+     "11:16-11:30",
+     "11:01-11:15",
+     "10:46-11:00"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 10291.0,
+    "p75_prior5_range_steps": 4,
+    "p75_prior5_range": 4.0,
+    "candidate_count": 1020,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:16-22:30",
+     "22:01-22:15"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 8845.5,
+    "p75_prior5_range_steps": 4,
+    "p75_prior5_range": 4.0,
+    "candidate_count": 804,
+    "days": 59
+   }
+  },
+  "P": {
+   "day": {
+    "thin_buckets": [
+     "10:01-10:15",
+     "14:16-14:30",
+     "14:01-14:15"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 4996.0,
+    "p75_prior5_range_steps": 16,
+    "p75_prior5_range": 16.0,
+    "candidate_count": 1619,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:16-22:30",
+     "22:01-22:15"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 4971.5,
+    "p75_prior5_range_steps": 14,
+    "p75_prior5_range": 14.0,
+    "candidate_count": 1170,
+    "days": 59
+   }
+  },
+  "TA": {
+   "day": {
+    "thin_buckets": [
+     "11:01-11:15",
+     "13:46-14:00",
+     "11:16-11:30"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 9072.0,
+    "p75_prior5_range_steps": 6,
+    "p75_prior5_range": 12.0,
+    "candidate_count": 1216,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:16-22:30",
+     "22:31-22:45"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 7677.5,
+    "p75_prior5_range_steps": 5,
+    "p75_prior5_range": 10.0,
+    "candidate_count": 834,
+    "days": 59
+   }
+  },
+  "CU": {
+   "day": {
+    "thin_buckets": [
+     "11:16-11:30",
+     "11:01-11:15",
+     "10:46-11:00"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 1331.0,
+    "p75_prior5_range_steps": 17,
+    "p75_prior5_range": 170.0,
+    "candidate_count": 1777,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:16-22:30",
+     "22:46-23:00"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 1555.0,
+    "p75_prior5_range_steps": 19,
+    "p75_prior5_range": 190.0,
+    "candidate_count": 1461,
+    "days": 59
+   }
+  },
+  "AU": {
+   "day": {
+    "thin_buckets": [
+     "11:16-11:30",
+     "10:46-11:00",
+     "14:16-14:30"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 1950.0,
+    "p75_prior5_range_steps": 62,
+    "p75_prior5_range": 1.24,
+    "candidate_count": 2171,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:16-22:30",
+     "21:16-21:30"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 3602.5,
+    "p75_prior5_range_steps": 93,
+    "p75_prior5_range": 1.86,
+    "candidate_count": 1732,
+    "days": 59
+   }
+  },
+  "RU": {
+   "day": {
+    "thin_buckets": [
+     "11:01-11:15",
+     "14:16-14:30",
+     "10:46-11:00"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 2213.0,
+    "p75_prior5_range_steps": 6,
+    "p75_prior5_range": 30.0,
+    "candidate_count": 1273,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:31-22:45",
+     "22:16-22:30"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 2471.5,
+    "p75_prior5_range_steps": 6,
+    "p75_prior5_range": 30.0,
+    "candidate_count": 938,
+    "days": 59
+   }
+  },
+  "SC": {
+   "day": {
+    "thin_buckets": [
+     "10:46-11:00",
+     "11:01-11:15",
+     "11:16-11:30"
+    ],
+    "bucket_count": 15,
+    "thin_count": 3,
+    "median_prior5_volume": 399.0,
+    "p75_prior5_range_steps": 6,
+    "p75_prior5_range": 0.6,
+    "candidate_count": 1403,
+    "days": 43
+   },
+   "night": {
+    "thin_buckets": [
+     "22:16-22:30",
+     "21:46-22:00"
+    ],
+    "bucket_count": 8,
+    "thin_count": 2,
+    "median_prior5_volume": 927.0,
+    "p75_prior5_range_steps": 10,
+    "p75_prior5_range": 1.0,
+    "candidate_count": 1241,
+    "days": 59
+   }
+  },
+  "IC": {
+   "day": {
+    "thin_buckets": [
+     "14:16-14:30",
+     "13:31-13:45",
+     "11:16-11:30",
+     "13:16-13:30"
+    ],
+    "bucket_count": 16,
+    "thin_count": 4,
+    "median_prior5_volume": 1205.5,
+    "p75_prior5_range_steps": 87,
+    "p75_prior5_range": 17.4,
+    "candidate_count": 2580,
+    "days": 43
+   }
+  },
+  "IF": {
+   "day": {
+    "thin_buckets": [
+     "14:16-14:30",
+     "13:46-14:00",
+     "13:16-13:30",
+     "13:31-13:45"
+    ],
+    "bucket_count": 16,
+    "thin_count": 4,
+    "median_prior5_volume": 1183.5,
+    "p75_prior5_range_steps": 43,
+    "p75_prior5_range": 8.6,
+    "candidate_count": 2526,
+    "days": 43
+   }
+  },
+  "T": {
+   "day": {
+    "thin_buckets": [
+     "11:16-11:30",
+     "13:16-13:30",
+     "10:46-11:00",
+     "13:01-13:15"
+    ],
+    "bucket_count": 17,
+    "thin_count": 4,
+    "median_prior5_volume": 1231.0,
+    "p75_prior5_range_steps": 5,
+    "p75_prior5_range": 0.025,
+    "candidate_count": 1480,
+    "days": 43
+   }
+  }
+ }
+}

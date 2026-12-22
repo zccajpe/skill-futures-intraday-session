@@ -1,0 +1,3 @@
+product,trading_date,prev_trading_date,contract,dominant_date,origin
+IF,20260803,20260731,IF2609.CFE,20260731,synthetic
+IF,20260804,20260803,IF2609.CFE,20260803,synthetic

@@ -1,0 +1,9 @@
+id,product,trading_date,contract,entry_time,exit_time,direction,lots,gross,fee_open,fee_close,slippage,exit_reason,sample
+1,RB,20260804,RB2610.SHF,21:05,21:20,1,2,-120.0,6.00,6.00,40.00,stop,synthetic
+2,RB,20260804,RB2610.SHF,21:35,21:52,-1,1,90.0,3.00,3.00,20.00,expiry,synthetic
+3,RB,20260804,RB2610.SHF,09:05,09:30,1,3,150.0,9.00,9.00,60.00,expiry,synthetic
+4,RB,20260804,RB2610.SHF,14:50,14:58,-1,2,-80.0,6.00,6.00,40.00,stop_gap_open,synthetic
+5,IF,20260803,IF2609.CFE,09:35,09:48,1,1,300.0,27.60,276.00,120.00,expiry,synthetic
+6,IF,20260803,IF2609.CFE,10:40,10:55,-1,2,240.0,55.20,552.00,240.00,expiry,synthetic
+7,IF,20260803,IF2609.CFE,14:47,14:58,-1,1,-180.0,27.60,276.00,120.00,stop,synthetic
+8,IF,20260804,IF2609.CFE,13:05,13:20,1,1,120.0,27.60,276.00,120.00,expiry,synthetic

@@ -1,0 +1,13 @@
+# 运行产物（不要提交）
+output/
+runs/
+*.log
+
+# Python 运行期文件
+__pycache__/
+*.py[cod]
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
