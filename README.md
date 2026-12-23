@@ -1,12 +1,19 @@
 # 期货日内分时段交易优化
 
-[下载 v1.0.0 技能包](https://github.com/zccajpe/skill-futures-intraday-session/releases/download/v1.0.0/skill-futures-intraday-session-optimization-v1.0.0.zip) · [安装步骤](#install)
+[下载 v1.0.1 技能包](https://github.com/zccajpe/skill-futures-intraday-session/releases/download/v1.0.1/skill-futures-intraday-session-optimization-v1.0.1.zip) · [安装步骤](#install)
 
-装好之后，你可以直接这样问：
+装好之后，最短的一条中文提问（直接复制，不用附件）：
 
-> IF 开盘时段的规律是什么？止损率高不高？
+> 请运行随包请求 01，并给出实测结果。
 
-**v1.0.0**（2026-12-22）· 技能名 `futures-intraday-session-optimization`，包版本写在技能声明的 `metadata.version`。
+想一次跑完七条随包请求（01–07）——在**仓库根**，或 **ZIP 解压后技能文件夹 `skill-futures-intraday-session-optimization/` 的上一级**执行（路径带空格请保留引号）：
+
+```sh
+SK="skill-futures-intraday-session-optimization"    # 指向技能包根；被安装成技能时按实际目录改
+python3 -B "$SK/examples/run_request.py" all
+```
+
+**v1.0.1**（2026-12-23）· 技能名 `futures-intraday-session-optimization`，包版本写在技能声明的 `metadata.version`。
 只用 Python 3 标准库，不联网、不下单、不连接交易接口、不读取账户。所有数字是**历史研究口径**，不是实时费率、不是实时规则，不构成投资建议，也不承诺盈利。
 
 ## 它做什么
@@ -59,6 +66,10 @@ skill-futures-intraday-session-optimization/   ← Release 附件 ZIP 解压后�
 ├── data/                     8 个文件：研究汇总数据 + 4 张费率表（不是原始行情、不是现行费率）
 ├── references/               12 品种指南、规则与边界、验证摘要、新数据输入准备
 └── examples/                 两套全人工合成的最小演示 + 说明（examples/README.md）
+    ├── requests/             随包请求 01–07：7 个 JSON + README（可复制问题、参数、固定预期）
+    ├── run_request.py        只读运行器：真调原版 CLI、逐项核对预期（01…07 / all）
+    ├── diagnose_synthetic.csv
+    └── replay_synthetic/     6 张合成回放表（bars/dominant_prev/contract_meta/calendar_used/sessions/signals）
 ```
 
 仓库里另有 `README.md`、`CHANGELOG.md`、`tests/smoke.py`（`tests/` 只在仓库里，不在 ZIP 附件内）。
@@ -69,70 +80,93 @@ skill-futures-intraday-session-optimization/   ← Release 附件 ZIP 解压后�
 
 以下命令都在 **QuantStudio 当前工作区的根目录** 执行，也就是能看到 `quantskills-drafts/` 的那一层。
 
-1. 先下载 Release 附件 `skill-futures-intraday-session-optimization-v1.0.0.zip`，然后在工作区根执行：
+1. 先下载 Release 附件 `skill-futures-intraday-session-optimization-v1.0.1.zip`，然后在工作区根执行：
 
    ```sh
    mkdir -p quantskills-drafts/skill
    test ! -e quantskills-drafts/skill/skill-futures-intraday-session-optimization \
-     && unzip ~/Downloads/skill-futures-intraday-session-optimization-v1.0.0.zip -d quantskills-drafts/skill/
+     && unzip ~/Downloads/skill-futures-intraday-session-optimization-v1.0.1.zip -d quantskills-drafts/skill/
    ```
 
    ZIP 里只有一层 `skill-futures-intraday-session-optimization/`，解开后 `SKILL.md` 就在
    `quantskills-drafts/skill/skill-futures-intraday-session-optimization/SKILL.md`。
-   **这个目录名不要改**：下一步的 `prepare` 就认这个路径；`test ! -e` 只是防止覆盖已经存在的同名目录。
+   **这个目录名不要改**：下一步的 `prepare` 就认这个路径。
+   `test ! -e` 的意思是：**目标路径必须还不存在**（不是「空目录」——已有空目录也会让 `test ! -e` 为假），
+   不满足就什么都不解压，因此不会覆盖同名草稿。
+
+   **从 v1.0.0 升级**：上面的 `test ! -e` 已经保证不会覆盖旧目录；不要动原来的草稿，也不给目录名或技能名加版本号后缀，
+   请**另外开一个新的、独立的工作区**（工作区里没有 `quantskills-drafts/skill/skill-futures-intraday-session-optimization` 这个同名目录），
+   在那个工作区的根目录重新执行上面这段 `mkdir` + `test ! -e` + `unzip`，再走下面的 `prepare`。
+   原草稿保持原样，新版本由 QuantStudio 自己分配本机版本 ID。
 
 2. 打开 **技能 → 创作**，把下面这句话粘进去，让它读取这个完整包、调用 `prepare` 并给出确认卡：
 
    > 请按原样导入当前工作区的 `quantskills-drafts/skill/skill-futures-intraday-session-optimization`。该目录已经是完整技能包，SKILL.md、scripts、data、references、examples 都齐全。直接用 `quantskills_asset_draft` 对这个目录执行 `prepare`，把确认卡给我看，我确认后你再生成。
 
-3. 核对确认卡上的技能名 `futures-intraday-session-optimization`，确认无误后再让它生成。
+3. 核对确认卡上的技能名 `futures-intraday-session-optimization`（不要加版本号）与包版本 `1.0.1`，确认无误后再让它生成；
+   QuantStudio 会给实际安装的文件另分配本机版本 ID，旧版本保留、不被覆盖。
 
 QuantStudio 没有从 GitHub 自动拉取技能的一键导入：安装就是上面这两步 —— 先把完整包放到
 `quantskills-drafts/skill/skill-futures-intraday-session-optimization/`，再在创作会话里确认生成。
 
-## 用中文直接问
+## 用中文直接问（七条随包请求）
 
-- 「IF 开盘时段的规律是什么？止损率高不高？」
-- 「RB 的清淡窗是哪几个 15 分钟窗？低量阈值多少？」
-- 「IC 夜盘能做吗？」
-- 「假设开仓 0.23bp、平今 2.3bp，IF2612 空 4100 一手，保本要几跳？」（费率请按你当前公示的数值填）
-- 「预算 3000 元，IF 空 4100、止损 30 步，原距和放宽 1.5 倍各能做几手？」
-- 「这是我的成交记录（附 CSV），按入场时段看止损率、费用占比和净额。」
-- 「我有 9 月的候选信号和一分钟行情（附文件），帮我按原版/Q/W/K/F/ALL/D 对照一下。」
+七条都只用技能包里自带的文件，复制编号问题就能问，不用传附件；说明与实测见
+[`examples/requests/README.md`](skill-futures-intraday-session-optimization/examples/requests/README.md)。
+ZIP 附件里同样有 `examples/requests/`（7 个 JSON + 指南）与 `examples/run_request.py`。
+
+| 编号 | 可复制的中文请求 | 请求文件 | 调用方式 | 关键预期（实测） |
+|---|---|---|---|---|
+| 01 | 请运行随包请求 01：IF（沪深300股指）日开盘和日盘中的原版 B0 入场笔数与止损率，注明样本与样本量标记，并说明能不能据此下「开盘更容易止损」。 | [`01_if_open_vs_mid.json`](skill-futures-intraday-session-optimization/examples/requests/01_if_open_vs_mid.json) | `python3 -B "$SK/examples/run_request.py" 01` | 开盘 24 笔 / 16 笔止损 / 66.67%（23 个交易日，小样本）；盘中 962 / 443 / 46.05%（73 个交易日）；recheck 20260701-20261020 |
+| 02 | 请运行随包请求 02：RB（螺纹钢）日盘与夜盘的 15 分钟清淡窗、前 5 根成交量和低量阈值与校准桶数，并说明能不能当禁开规则。 | [`02_rb_thin_windows.json`](skill-futures-intraday-session-optimization/examples/requests/02_rb_thin_windows.json) | `python3 -B "$SK/examples/run_request.py" 02` | 日盘 3/15 桶、阈值 < 9654.0 手（校准 43 日）；夜盘 2/8 桶、阈值 < 7769.0 手（校准 59 日）；不能推禁开 |
+| 03 | 请运行随包请求 03：IC（中证500股指）夜开与夜续能不能给止损率、假突破率或费用数字，不能就给原因，别用 0% 顶替。 | [`03_ic_no_night.json`](skill-futures-intraday-session-optimization/examples/requests/03_ic_no_night.json) | `python3 -B "$SK/examples/run_request.py" 03` | 夜开 / 夜续 =「不适用」（该品种无夜盘）；笔数与止损率留空，不是 0 或 0% |
+| 04 | 请运行随包请求 04：IF2612.CFE 20261021 做空 1 手 4100（乘数 300、步长 0.2、每边滑 1 跳、平今、假设开仓 0.23bp、平今 2.3bp、平昨 0.23bp）的保本跳、首次盈利跳与该价全成本。 | [`04_if_cost_breakeven.json`](skill-futures-intraday-session-optimization/examples/requests/04_if_cost_breakeven.json) | `python3 -B "$SK/examples/run_request.py" 04` | 保本 8 跳（4098.4 点，少 1 跳仍净亏）；该价全成本 431.0796 元、净额 48.9204 元；`scenario/S`、平今 |
+| 05 | 请运行随包请求 05：IF2612.CFE 20261021 做空 4100、计划 2 手、全成本预算 3000 元、止损 30 步，按本题给定的假设费率（开仓 0.23bp、平今 2.3bp、平昨 0.23bp；乘数 300、步长 0.2、每边滑 1 步、平今）给原距 30 步与放宽 45 步两档的每手全成本与计划手数。 | [`05_if_budget_two_tiers.json`](skill-futures-intraday-session-optimization/examples/requests/05_if_budget_two_tiers.json) | `python3 -B "$SK/examples/run_request.py" 05` | 原距 30 步（止损价 4106.0 点）：每手 2231.60 元 → 1 手（超限）；放宽 45 步（4109.0 点）：每手 3131.81 元 → 0 手（不是规则禁开） |
+| 06 | 请运行随包请求 06：用随包合成成交表 examples/diagnose_synthetic.csv（8 笔），按入场时段给笔数、止损率、手续费 ÷ 正毛利、净额与合计，分母为 0 时留空。 | [`06_diagnose_synthetic.json`](skill-futures-intraday-session-optimization/examples/requests/06_diagnose_synthetic.json) | `python3 -B "$SK/examples/run_request.py" 06` | 合计 8 笔 / 3 笔止损（止损率比率 0.375）/ 费占正毛利 1.74 倍 / 净额 −1806.0 元；尾盘、夜开正毛利为 0 → 留空 |
+| 07 | 请运行随包请求 07：用随包合成回放 examples/replay_synthetic/（IF2609.CFE，20260803–20260804，4 条信号，6 张表）对照原版 / Q / W / K / F / ALL / D 七规则的成交数、净额、胜率与手续费 ÷ 正毛利。 | [`07_replay_seven_rules.json`](skill-futures-intraday-session-optimization/examples/requests/07_replay_seven_rules.json) | `python3 -B "$SK/examples/run_request.py" 07` | 成交数 4/3/4/4/3/2/3；净额 −5437.12 / −5253.57 / −2669.47 / −3389.64 / −318.43 / −134.88 / −318.43 元；`sample=synthetic` |
+
+- 一次跑完七条并核对全部固定预期：`python3 -B "$SK/examples/run_request.py" all`（缺任何一条都会失败，不会缩成 6/6）。
+- 06 / 07 用的是**合成演示**数据（`sample=synthetic`）：读数只用来确认流程跑通，不是行情、不是研究结论。
+- 有自己的成交记录或候选信号时，仍走诊断 / 回放流程（`python3 -B "$SK/scripts/diagnose.py" --input <你的 CSV>`、
+  `python3 -B "$SK/scripts/replay.py" --input <你的目录>`），该要附件与费率表就要，不要拿随包样例顶替。
 
 ## 从仓库根直接跑（克隆下来核对与自检，不是安装）
 
 ```sh
-git clone --branch v1.0.0 --depth 1 https://github.com/zccajpe/skill-futures-intraday-session.git
+git clone --branch v1.0.1 --depth 1 https://github.com/zccajpe/skill-futures-intraday-session.git
 cd skill-futures-intraday-session
 SK=skill-futures-intraday-session-optimization
 ```
 
 ```sh
 # 1) 查规律（不传策略也能问）
-python3 -B $SK/scripts/session_guide.py --list
-python3 -B $SK/scripts/session_guide.py --product IF --group 开盘
+python3 -B "$SK/scripts/session_guide.py" --list
+python3 -B "$SK/scripts/session_guide.py" --product IF --group 开盘
 
 # 2) 一笔交易的成本与保本跳（示例用的是研究历史费率；换成你自己的费率表或 --scenario 假设报价）
-python3 -B $SK/scripts/cost.py --contract IF2612.CFE --date 20261021 --direction short \
+python3 -B "$SK/scripts/cost.py" --contract IF2612.CFE --date 20261021 --direction short \
   --price 4100 --lots 1 --multiplier 300 --tick 0.2 \
-  --rates $SK/data/fees_cost_historical_if_ic.csv --basis historical
+  --rates "$SK/data/fees_cost_historical_if_ic.csv" --basis historical
 
 # 3) 预算 3000 元能做几手（只试算，不改回放）
-python3 -B $SK/scripts/budget_check.py --contract IF2612.CFE --date 20261021 --direction short \
+python3 -B "$SK/scripts/budget_check.py" --contract IF2612.CFE --date 20261021 --direction short \
   --signal-close 4100 --stop-steps 30 --lots 2 --budget 3000 \
-  --rates $SK/data/fees_cost_historical_if_ic.csv --basis historical
+  --rates "$SK/data/fees_cost_historical_if_ic.csv" --basis historical
 
 # 4) 诊断合成样例（换成你自己的成交表也是同一条命令）
-python3 -B $SK/scripts/diagnose.py --input $SK/examples/diagnose_synthetic.csv --outdir output/diag_case
+python3 -B "$SK/scripts/diagnose.py" --input "$SK/examples/diagnose_synthetic.csv" --outdir output/diag_case
 
 # 5) 回放合成样例（换成你准备好的输入目录与费率表）
-python3 -B $SK/scripts/replay.py --input $SK/examples/replay_synthetic \
-  --fees $SK/data/fees_replay_research_12.csv --calibration $SK/data/calibration.json \
-  --products $SK/data/products.csv --clock $SK/data/clock_profile.csv \
-  --signals $SK/examples/replay_synthetic/signals.csv --out output/replay_case --sample synthetic
+python3 -B "$SK/scripts/replay.py" --input "$SK/examples/replay_synthetic" \
+  --fees "$SK/data/fees_replay_research_12.csv" --calibration "$SK/data/calibration.json" \
+  --products "$SK/data/products.csv" --clock "$SK/data/clock_profile.csv" \
+  --signals "$SK/examples/replay_synthetic/signals.csv" --out output/replay_case --sample synthetic
 
-# 6) 自检（在临时目录里把上面几步跑一遍并核对读数）
+# 6) 七条随包请求（01–07）逐条或一次跑完并核对固定预期
+python3 -B "$SK/examples/run_request.py" 01
+python3 -B "$SK/examples/run_request.py" all
+
+# 7) 自检（在临时目录里把上面几步跑一遍并核对读数）
 python3 -B tests/smoke.py
 ```
 
@@ -148,6 +182,7 @@ python3 -B tests/smoke.py
 - 新数据输入准备：[`references/input-prep.md`](skill-futures-intraday-session-optimization/references/input-prep.md)
 - 技能声明（调用入口）：[`SKILL.md`](skill-futures-intraday-session-optimization/SKILL.md)
 - 合成样例说明：[`examples/README.md`](skill-futures-intraday-session-optimization/examples/README.md)
+- 随包请求指南（01–07 的问题、输入、命令与实测）：[`examples/requests/README.md`](skill-futures-intraday-session-optimization/examples/requests/README.md)
 - 变更记录：[`CHANGELOG.md`](CHANGELOG.md)
 
 ## 口径与已知限制

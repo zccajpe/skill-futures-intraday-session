@@ -1,0 +1,25 @@
+{
+  "id": "03",
+  "title": "IC 夜开 / 夜续：无夜盘，记「不适用」而不是 0%",
+  "question": "（随包请求 03）请只用本技能包里的文件回答，我不再上传附件：IC（中证500股指）的「夜开」和「夜续」两个时段，能不能给出止损率、假突破率或费用数字？如果不能，请直接写出原因，并且不要用 0% 或任何补出来的数字代替。",
+  "inputs": ["data/session_guide.csv"],
+  "runs": [
+    {"tag": "open_json", "script": "scripts/session_guide.py", "args": ["--product", "IC", "--group", "夜开", "--json"]},
+    {"tag": "rest_json", "script": "scripts/session_guide.py", "args": ["--product", "IC", "--group", "夜续", "--json"]},
+    {"tag": "open_text", "script": "scripts/session_guide.py", "args": ["--product", "IC", "--group", "夜开"]},
+    {"tag": "rest_text", "script": "scripts/session_guide.py", "args": ["--product", "IC", "--group", "夜续"]}
+  ],
+  "expect": {
+    "夜开 适用性": {"value": "不适用", "unit": "", "note": "status 字段"},
+    "夜续 适用性": {"value": "不适用", "unit": "", "note": "status 字段"},
+    "夜开 适用性说明": {"value": "该品种无夜盘", "unit": "", "match": "contains", "note": "status_note 字段"},
+    "夜续 适用性说明": {"value": "该品种无夜盘", "unit": "", "match": "contains", "note": "status_note 字段"},
+    "夜开 B0 入场笔数（应为空）": {"value": "", "unit": "", "note": "空字符串＝无样本，不是 0"},
+    "夜开 止损率（应为空）": {"value": "", "unit": "", "note": "不给比率，不伪造 0%"},
+    "夜续 B0 入场笔数（应为空）": {"value": "", "unit": "", "note": "空字符串＝无样本，不是 0"},
+    "夜续 止损率（应为空）": {"value": "", "unit": "", "note": "不给比率，不伪造 0%"},
+    "夜开 文字说明": {"value": "不给出任何止损/假突破/费用数字", "unit": "", "match": "contains", "note": "标准输出原文"},
+    "夜续 文字说明": {"value": "不给出任何止损/假突破/费用数字", "unit": "", "match": "contains", "note": "标准输出原文"}
+  },
+  "boundary": "IC / IF / T 没有夜盘，夜开与夜续只能记「不适用」；文档里也不写 0%。这些时段的「无样本」与「样本内无成交（B0 0 笔）」是两回事，后者见 IC 日开盘。"
+}

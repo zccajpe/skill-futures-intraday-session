@@ -1,0 +1,25 @@
+{
+  "id": "01",
+  "title": "IF 日开盘 vs 日盘中：原版 B0 笔数与止损率",
+  "question": "（随包请求 01）请只用本技能包里已经带好的文件回答，我不再上传任何附件：查 data/session_guide.csv（可用 scripts/session_guide.py），把 IF（沪深300股指）「开盘」和「盘中」两个时段的原版 B0 入场笔数、止损笔数和止损率列出来，并写清样本批次与日期区间、样本量标记；最后说明能不能据此下「开盘更容易止损」的结论。",
+  "inputs": ["data/session_guide.csv"],
+  "runs": [
+    {"tag": "open", "script": "scripts/session_guide.py", "args": ["--product", "IF", "--group", "开盘", "--json"]},
+    {"tag": "mid", "script": "scripts/session_guide.py", "args": ["--product", "IF", "--group", "盘中", "--json"]}
+  ],
+  "expect": {
+    "开盘 B0 入场笔数": {"value": 24, "unit": "笔", "note": "分母；23 个交易日、25 手"},
+    "开盘 止损笔数": {"value": 16, "unit": "笔", "note": "exit_reason 以 stop 开头，含跳空开盘"},
+    "开盘 止损率": {"value": 66.67, "unit": "%", "note": "16/24，未做品种×方向×波动档匹配"},
+    "盘中 B0 入场笔数": {"value": 962, "unit": "笔", "note": "分母；73 个交易日"},
+    "盘中 止损笔数": {"value": 443, "unit": "笔", "note": "exit_reason 以 stop 开头"},
+    "盘中 止损率": {"value": 46.05, "unit": "%", "note": "443/962"},
+    "样本批次": {"value": "recheck", "unit": "", "note": "复查段，已看过的旧样本"},
+    "样本日期区间": {"value": "20260701-20261020", "unit": "", "note": "不是独立样本外"},
+    "开盘 交易日数": {"value": 23, "unit": "个交易日", "note": "样本量说明"},
+    "盘中 交易日数": {"value": 73, "unit": "个交易日", "note": "样本量说明"},
+    "开盘 样本量标记": {"value": "小样本", "unit": "", "note": "n<30 或 days<5 时自动标"},
+    "证据限制（随包原文）": {"value": "不是实时规则", "unit": "", "match": "contains", "note": "limits 字段必须带适用限制"}
+  },
+  "boundary": "开盘这 24 笔带「小样本」标记，且是已看过的旧样本；按品种×方向×波动档匹配后，复查段 4 个对照里 3 个开盘止损率不高于盘中，因此不能据这两个数字下「开盘更容易止损」的结论，也不能把止损率当开关。"
+}

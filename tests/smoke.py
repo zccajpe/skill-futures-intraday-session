@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """tests/smoke.py — 公开版冒烟自检（只用标准库，全部输出写临时目录，不碰技能目录）。
 
-跑通：品种指南查询 → 情景成本 → 预算整手试算 → 合成样例诊断 → 合成样例回放 7 规则，
-并核对笔数、净额与若干典型拒错。只验证「程序按文档口径跑通」，不产生任何研究结论。
+跑通：品种指南查询 → 情景成本 → 预算整手试算 → 合成样例诊断 → 合成样例回放 7 规则
+→ 随包请求 01–07（all 必须 7/7，未知编号必须非零），并核对笔数、净额与若干典型拒错。
+只验证「程序按文档口径跑通」，不产生任何研究结论。
 用法：python3 -B tests/smoke.py
 """
 import csv
@@ -29,6 +30,14 @@ TMP = []
 
 def sh(script, *args, expect=0):
     cmd = PY + ([os.path.join(SK, "scripts", script)] + [str(a) for a in args] if script else [str(a) for a in args])
+    p = subprocess.run(cmd, capture_output=True, text=True, env=ENV, cwd=ROOT)
+    assert p.returncode == expect, f"退出码 {p.returncode} != {expect}：{cmd}\n{p.stdout[-400:]}\n{p.stderr[-400:]}"
+    return p
+
+
+def sh_pkg(rel, *args, expect=0):
+    """跑技能包里任意一个相对脚本（如 examples/run_request.py）。"""
+    cmd = PY + [os.path.join(SK, rel)] + [str(a) for a in args]
     p = subprocess.run(cmd, capture_output=True, text=True, env=ENV, cwd=ROOT)
     assert p.returncode == expect, f"退出码 {p.returncode} != {expect}：{cmd}\n{p.stdout[-400:]}\n{p.stderr[-400:]}"
     return p
@@ -179,6 +188,18 @@ def check_replay():
     assert ok["info"]["allow_scenario"] is True and ok["totals"]["原版"]["trades"] == 4
 
 
+def check_requests():
+    """随包请求 01–07：all 必须 7/7 通过；未知编号必须非零退出。"""
+    p = sh_pkg("examples/run_request.py", "all")
+    assert "合计：7/7 条通过" in p.stdout, p.stdout[-400:]
+    assert "✗" not in p.stdout, "有请求核对失败"
+    for rid in ("01", "02", "03", "04", "05", "06", "07"):
+        assert any(f.startswith(rid + "_") and f.endswith(".json")
+                   for f in os.listdir(os.path.join(SK, "examples", "requests"))), f"缺请求文件：{rid}"
+    bad = sh_pkg("examples/run_request.py", "08", expect=2)
+    assert "未知请求编号" in bad.stderr, bad.stderr[-200:]
+
+
 def check_tree_clean():
     junk = []
     for base, dirs, files in os.walk(SK):
@@ -191,20 +212,22 @@ def check_tree_clean():
     assert not junk, f"技能目录出现运行产物：{junk}"
     for rel in ("SKILL.md", "data/session_guide.csv", "references/session-guide.md",
                 "scripts/replay.py", "examples/replay_synthetic/signals.csv",
-                "examples/diagnose_synthetic.csv"):
+                "examples/diagnose_synthetic.csv", "examples/run_request.py",
+                "examples/requests/README.md", "examples/requests/07_replay_seven_rules.json"):
         assert os.path.isfile(os.path.join(SK, rel)), f"缺文件：{rel}"
 
 
 def main():
-    checks = [check_guide, check_cost, check_budget, check_diagnose, check_replay, check_tree_clean]
+    checks = [check_guide, check_cost, check_budget, check_diagnose, check_replay,
+              check_requests, check_tree_clean]
     with tempfile.TemporaryDirectory() as td:
         TMP.append(td)
         for fn in checks:
             fn()
             print(f"PASS {fn.__name__}")
     nets = [v[1] for v in REPLAY_EXPECT.values()]
-    print(f"smoke ok: {len(checks)} checks — session_guide / cost / budget_check / diagnose / replay(7 rules) 全部通过；"
-          f"合成样例 7 规则净额范围 {min(nets):.2f} 至 {max(nets):.2f} 元")
+    print(f"smoke ok: {len(checks)} checks — session_guide / cost / budget_check / diagnose / replay(7 rules) / "
+          f"随包请求 7 条 全部通过；合成样例 7 规则净额范围 {min(nets):.2f} 至 {max(nets):.2f} 元")
     return 0
 
 

@@ -1,0 +1,210 @@
+{
+  "id": "07",
+  "title": "合成回放 20260803–20260804：4 条信号对照七规则的成交数、净额、胜率与费占正毛利",
+  "question": "（随包请求 07）请用本技能包里自带的合成回放输入 examples/replay_synthetic/（合约 IF2609.CFE，交易日 20260803、20260804，6 张表：bars.csv、dominant_prev.csv、contract_meta.csv、calendar_used.csv、sessions.csv 和 signals.csv；全人工合成——其中 5 张行情/元数据表带 origin=synthetic，signals.csv 是 5 列合成信号、没有 origin 列），配合包里的 data/fees_replay_research_12.csv、data/calibration.json、data/products.csv、data/clock_profile.csv，用 scripts/replay.py 把这 4 条信号按原版 / Q / W / K / F / ALL / D 七个规则各跑一遍，给出每个规则的成交数、净额（元）、胜率和手续费 ÷ 正毛利（分母为 0 就留空，不要写 0）；并说明这些读数只是合成演示，不能和历史研究结论混在一起。",
+  "inputs": [
+    "examples/replay_synthetic/bars.csv",
+    "examples/replay_synthetic/dominant_prev.csv",
+    "examples/replay_synthetic/contract_meta.csv",
+    "examples/replay_synthetic/calendar_used.csv",
+    "examples/replay_synthetic/sessions.csv",
+    "examples/replay_synthetic/signals.csv",
+    "data/fees_replay_research_12.csv",
+    "data/calibration.json",
+    "data/products.csv",
+    "data/clock_profile.csv"
+  ],
+  "runs": [
+    {
+      "tag": "replay",
+      "script": "scripts/replay.py",
+      "args": [
+        "--input",
+        "examples/replay_synthetic",
+        "--fees",
+        "data/fees_replay_research_12.csv",
+        "--calibration",
+        "data/calibration.json",
+        "--products",
+        "data/products.csv",
+        "--clock",
+        "data/clock_profile.csv",
+        "--signals",
+        "examples/replay_synthetic/signals.csv",
+        "--out",
+        "{out}/replay_case",
+        "--sample",
+        "synthetic"
+      ]
+    }
+  ],
+  "expect": {
+    "样本标记": {
+      "value": "synthetic",
+      "unit": "",
+      "note": "meta.json 的 sample，与研究的 recheck / new / 样本外区分"
+    },
+    "信号接收条数": {
+      "value": 4,
+      "unit": "条",
+      "note": "signals_accepted"
+    },
+    "信号拒收条数": {
+      "value": 0,
+      "unit": "条",
+      "note": "signals_rejected"
+    },
+    "规则个数": {
+      "value": 7,
+      "unit": "个",
+      "note": "原版 / Q / W / K / F / ALL / D"
+    },
+    "模型说明": {
+      "value": "固定退出模型",
+      "unit": "",
+      "match": "contains",
+      "note": "meta.json 的 model"
+    },
+    "原版 成交数": {
+      "value": 4,
+      "unit": "笔",
+      "note": "4 条信号全部成交"
+    },
+    "原版 净额": {
+      "value": -5437.12,
+      "unit": "元",
+      "note": "合计"
+    },
+    "原版 胜率": {
+      "value": 0.25,
+      "unit": "比例",
+      "note": "净额>0 的 1 笔 ÷ 4"
+    },
+    "原版 费占正毛利": {
+      "value": 1.6873,
+      "unit": "倍",
+      "note": "3037.12 ÷ 1800.0"
+    },
+    "Q 成交数": {
+      "value": 3,
+      "unit": "笔",
+      "note": "清淡窗那笔被禁开"
+    },
+    "Q 净额": {
+      "value": -5253.57,
+      "unit": "元",
+      "note": "合计"
+    },
+    "Q 胜率": {
+      "value": 0.3333,
+      "unit": "比例",
+      "note": "1 ÷ 3"
+    },
+    "Q 费占正毛利": {
+      "value": 1.7523,
+      "unit": "倍",
+      "note": "2733.57 ÷ 1560.0"
+    },
+    "W 成交数": {
+      "value": 4,
+      "unit": "笔",
+      "note": "不改笔数，开盘组放宽并缩手"
+    },
+    "W 净额": {
+      "value": -2669.47,
+      "unit": "元",
+      "note": "合计"
+    },
+    "W 胜率": {
+      "value": 0.25,
+      "unit": "比例",
+      "note": "1 ÷ 4"
+    },
+    "W 费占正毛利": {
+      "value": 1.3497,
+      "unit": "倍",
+      "note": "2429.47 ÷ 1800.0"
+    },
+    "K 成交数": {
+      "value": 4,
+      "unit": "笔",
+      "note": "只缩手、不放宽"
+    },
+    "K 净额": {
+      "value": -3389.64,
+      "unit": "元",
+      "note": "合计"
+    },
+    "K 胜率": {
+      "value": 0.25,
+      "unit": "比例",
+      "note": "1 ÷ 4"
+    },
+    "K 费占正毛利": {
+      "value": 1.3498,
+      "unit": "倍",
+      "note": "2429.64 ÷ 1800.0"
+    },
+    "F 成交数": {
+      "value": 3,
+      "unit": "笔",
+      "note": "小止损那笔被禁开"
+    },
+    "F 净额": {
+      "value": -318.43,
+      "unit": "元",
+      "note": "合计"
+    },
+    "F 胜率": {
+      "value": 0.3333,
+      "unit": "比例",
+      "note": "1 ÷ 3"
+    },
+    "F 费占正毛利": {
+      "value": 0.8436,
+      "unit": "倍",
+      "note": "1518.43 ÷ 1800.0"
+    },
+    "ALL 成交数": {
+      "value": 2,
+      "unit": "笔",
+      "note": "Q 与 F 同时生效"
+    },
+    "ALL 净额": {
+      "value": -134.88,
+      "unit": "元",
+      "note": "合计"
+    },
+    "ALL 胜率": {
+      "value": 0.5,
+      "unit": "比例",
+      "note": "1 ÷ 2"
+    },
+    "ALL 费占正毛利": {
+      "value": 0.7788,
+      "unit": "倍",
+      "note": "1214.88 ÷ 1560.0"
+    },
+    "D 成交数": {
+      "value": 3,
+      "unit": "笔",
+      "note": "跳过开盘组"
+    },
+    "D 净额": {
+      "value": -318.43,
+      "unit": "元",
+      "note": "合计"
+    },
+    "D 胜率": {
+      "value": 0.3333,
+      "unit": "比例",
+      "note": "1 ÷ 3"
+    },
+    "D 费占正毛利": {
+      "value": 0.8436,
+      "unit": "倍",
+      "note": "1518.43 ÷ 1800.0"
+    }
+  },
+  "boundary": "20260803–20260804 的这 480 根 1 分钟 K、4 条信号和全部读表都是 examples/replay_synthetic/ 的人工合成演示（5 张行情/元数据表 origin=synthetic、回放 sample=synthetic；signals.csv 无 origin 列），只用来确认 7 个规则分支都跑到了；它既不是行情，也不是研究结论，不能和 references/validation-summary.md 的历史数字比较。"
+}

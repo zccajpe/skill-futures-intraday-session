@@ -6,6 +6,20 @@
 - 研究结论与全部研究数字只在 `data/` 与 `references/` 里，与这两个样例的演示输出**没有任何关系**；
 - 不要把下面的演示净额当成研究结果或业绩，它们只是「程序跑通了」的读数。
 
+## 0. 开箱即用的七条中文请求（`examples/requests/`）
+
+想直接看「复制一句话就能跑」的用法，去 [`requests/README.md`](requests/README.md)：
+七个小 JSON（01–07）按仓库 `README.md`「用中文直接问」的顺序排好，每条都带完整的中文问题、包内相对路径、
+CLI 参数与固定预期读数；`examples/run_request.py` 会真正调用原版 CLI 并逐项核对：
+
+```sh
+SK="skill-futures-intraday-session-optimization"    # 在仓库根、或 ZIP 解压后技能文件夹的上一级；路径带空格保留引号
+python3 -B "$SK/examples/run_request.py" 01        # 02 … 07 同理；all 跑完七条
+```
+
+`requests/` 里的预期值只属于本目录的合成演示与 `data/session_guide.csv` 的历史研究汇总，
+不产生新的研究结论。
+
 ## 1. `diagnose_synthetic.csv`（交易记录诊断样例）
 
 8 笔人工往返成交（`id` 1–8），覆盖 5 个时段标签：开盘（2 笔）、盘中（2 笔）、尾盘（2 笔）、夜开（1 笔）、夜续（1 笔）。
@@ -24,7 +38,7 @@
 运行与预期读数（8 笔、2 个交易日）：
 
 ```bash
-python3 -B $SK/scripts/diagnose.py --input $SK/examples/diagnose_synthetic.csv --outdir output/diag_case
+python3 -B "$SK/scripts/diagnose.py" --input "$SK/examples/diagnose_synthetic.csv" --outdir output/diag_case
 ```
 
 ```text
@@ -35,7 +49,8 @@ python3 -B $SK/scripts/diagnose.py --input $SK/examples/diagnose_synthetic.csv -
 ## 2. `replay_synthetic/`（固定模型回放样例）
 
 IF2609.CFE，2026-08-03 与 2026-08-04 两个交易日，每个交易日 09:31–11:30 与 13:01–15:00 两段（各 120 根，共 480 根），
-5 张输入表 + 1 张信号表，所有行的 `origin` 都是 `synthetic`。
+5 张行情/元数据表（`bars`、`dominant_prev`、`contract_meta`、`calendar_used`、`sessions`）每行都带 `origin=synthetic`；
+`signals.csv` 只有 5 列（`trading_date,contract,signal_minute,direction,stop_distance`），**没有 `origin` 列**。
 
 | 文件 | 内容 |
 |---|---|
@@ -58,10 +73,10 @@ IF2609.CFE，2026-08-03 与 2026-08-04 两个交易日，每个交易日 09:31�
 运行与预期读数：
 
 ```bash
-python3 -B $SK/scripts/replay.py --input $SK/examples/replay_synthetic \
-  --fees $SK/data/fees_replay_research_12.csv --calibration $SK/data/calibration.json \
-  --products $SK/data/products.csv --clock $SK/data/clock_profile.csv \
-  --signals $SK/examples/replay_synthetic/signals.csv --out output/replay_case --sample synthetic
+python3 -B "$SK/scripts/replay.py" --input "$SK/examples/replay_synthetic" \
+  --fees "$SK/data/fees_replay_research_12.csv" --calibration "$SK/data/calibration.json" \
+  --products "$SK/data/products.csv" --clock "$SK/data/clock_profile.csv" \
+  --signals "$SK/examples/replay_synthetic/signals.csv" --out output/replay_case --sample synthetic
 ```
 
 | 规则 | 成交笔数 | 净额（元） | 说明 |
